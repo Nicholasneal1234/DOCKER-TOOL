@@ -1,0 +1,40 @@
+{
+  "name": "docker-tool",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test": "vitest run",
+    "test:server": "vitest run tests/server",
+    "test:components": "vitest run tests/components"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^0.9.0",
+    "@vite-pwa/nuxt": "^0.10.6",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-web-links": "^0.11.0",
+    "@xterm/xterm": "^5.5.0",
+    "dockerode": "^4.0.4",
+    "nuxt": "^3.16.2",
+    "pinia": "^3.0.4",
+    "systeminformation": "^5.25.11",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
+    "xterm": "^5.3.0"
+  },
+  "devDependencies": {
+    "@nuxt/test-utils": "^3.15.0",
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@types/dockerode": "^3.3.38",
+    "@types/node": "^22.15.3",
+    "@vue/test-utils": "^2.4.10",
+    "happy-dom": "^13.0.0",
+    "typescript": "^5.8.3",
+    "vite-plugin-vue-inspector": "^5.4.0",
+    "vitest": "^3.2.0"
+  }
+}
