@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker Dashboard — Networks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="shared.css" />
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { docker: { blue:'#1D63ED', dark:'#0D1117', card:'#161B22', border:'#30363D', muted:'#8B949E' } } } }
+    }
+  </script>
+</head>
+<body class="h-full bg-[#0D1117] text-gray-200 overflow-hidden">
+<div class="flex h-screen w-screen overflow-hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="w-56 flex-shrink-0 flex flex-col bg-[#161B22] border-r border-[#30363D]">
+    <div class="flex items-center gap-3 px-5 py-4 border-b border-[#30363D]">
+      <svg class="w-8 h-8 text-[#1D63ED]" viewBox="0 0 24 24" fill="currentColor"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186h-2.12a.186.186 0 00-.184.186v1.887c0 .102.083.185.185.185m-2.92 0h2.12a.186.186 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288z"/></svg>
+      <div><p class="text-sm font-semibold text-white leading-tight">DockerPanel</p><p class="text-xs text-[#8B949E] leading-tight">v26.1.4</p></div>
+    </div>
+    <div class="mx-3 mt-3 mb-1 px-3 py-2 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot badge-running flex-shrink-0"></span>
+      <span class="text-xs text-green-400 font-medium">Daemon Running</span>
+    </div>
+    <nav class="flex-1 px-2 py-2 space-y-0.5">
+      <p class="text-[10px] font-semibold text-[#8B949E] uppercase tracking-widest px-3 pt-3 pb-1">Main</p>
+      <a href="01-overview.html"   class="nav-item flex items-center gap-3 px-3 py-2 rounded-r-md text-sm text-[#8B949E]"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+      <a href="02-containers.html" class="nav-item flex items-center gap-3 px-3 py-2 rounded-r-md text-sm text-[#8B949E]"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>Containers<span class="ml-auto bg-[#1D63ED] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">8</span></a>
+      <a href="03-images.html"   class="nav-item flex items-center gap-3 px-3 py-2 rounded-r-md text-sm text-[#8B949E]"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Images<span class="ml-auto text-[10px] text-[#8B949E]">12</span></a>
+      <a href="04-volumes.html"  class="nav-item flex items-center gap-3 px-3 py-2 rounded-r-md text-sm text-[#8B949E]"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Volumes</a>
+      <a href="05-networks.html" class="nav-item active flex items-center gap-3 px-3 py-2 rounded-r-md text-sm text-white">
+        <svg class="w-4 h-4 text-[#1D63ED]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg>
+        Networks
+      </a>
+      <p class="text-[10px] font-semibold text-[#8B949E] uppercase tracking-widest px-3 pt-4 pb-1">System</p>
+      <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-r-md text-sm text-[#8B949E]"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>Settings</a>
+      <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-r-md text-sm text-[#8B949E]"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Logs</a>
+    </nav>
+    <div class="border-t border-[#30363D] px-4 py-3 flex items-center gap-3">
+      <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#1D63ED] to-purple-500 flex items-center justify-center text-xs font-bold text-white">A</div>
+      <div class="flex-1 min-w-0"><p class="text-xs font-medium text-white">admin</p><p class="text-[10px] text-[#8B949E]">unix:///var/run/docker.sock</p></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 flex flex-col overflow-hidden">
+    <header class="flex-shrink-0 h-14 border-b border-[#30363D] bg-[#161B22]/60 flex items-center px-6 gap-4">
+      <div class="flex-1"><h1 class="text-base font-semibold text-white">Networks</h1></div>
+      <div class="relative">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8B949E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search containers, images..." class="bg-[#0D1117] border border-[#30363D] rounded-lg pl-9 pr-4 py-1.5 text-sm text-gray-300 placeholder-[#8B949E] focus:outline-none w-72" />
+      </div>
+      <button class="flex items-center gap-2 bg-[#1D63ED] text-white text-sm font-medium px-3 py-1.5 rounded-lg">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Pull Image
+      </button>
+      <button class="p-2 rounded-lg border border-[#30363D] text-[#8B949E]"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></button>
+      <div class="text-xs text-[#8B949E] font-mono">14:23:01</div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-6 space-y-4">
+
+      <!-- Summary -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="bg-[#161B22] border border-[#30363D] rounded-xl p-4">
+          <p class="text-xs text-[#8B949E] mb-1">Total Networks</p>
+          <p class="text-2xl font-bold text-white">5</p>
+          <p class="text-xs text-cyan-400 mt-1">3 user-defined</p>
+        </div>
+        <div class="bg-[#161B22] border border-[#30363D] rounded-xl p-4">
+          <p class="text-xs text-[#8B949E] mb-1">Active</p>
+          <p class="text-2xl font-bold text-white">4</p>
+          <p class="text-xs text-green-400 mt-1">With attached containers</p>
+        </div>
+        <div class="bg-[#161B22] border border-[#30363D] rounded-xl p-4">
+          <p class="text-xs text-[#8B949E] mb-1">Drivers</p>
+          <p class="text-2xl font-bold text-white">2</p>
+          <p class="text-xs text-[#8B949E] mt-1">bridge · host</p>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="flex items-center justify-between">
+        <p class="text-xs text-[#8B949E]">5 networks</p>
+        <button class="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-[#1D63ED] text-white">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Create Network
+        </button>
+      </div>
+
+      <!-- Networks Table -->
+      <div class="bg-[#161B22] border border-[#30363D] rounded-xl overflow-hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-[#30363D]">
+              <th class="px-4 py-3 text-[11px] font-semibold text-[#8B949E] uppercase tracking-wider text-left">Name</th>
+              <th class="px-4 py-3 text-[11px] font-semibold text-[#8B949E] uppercase tracking-wider text-left">Network ID</th>
+              <th class="px-4 py-3 text-[11px] font-semibold text-[#8B949E] uppercase tracking-wider text-left">Driver</th>
+              <th class="px-4 py-3 text-[11px] font-semibold text-[#8B949E] uppercase tracking-wider text-left">Scope</th>
+              <th class="px-4 py-3 text-[11px] font-semibold text-[#8B949E] uppercase tracking-wider text-left">Subnet</th>
+              <th class="px-4 py-3 text-[11px] font-semibold text-[#8B949E] uppercase tracking-wider text-left">Gateway</th>
+              <th class="px-4 py-3 text-[11px] font-semibold text-[#8B949E] uppercase tracking-wider text-left">Containers</th>
+              <th class="px-4 py-3 text-[11px] font-semibold text-[#8B949E] uppercase tracking-wider text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="trow border-b border-[#30363D]/50 group">
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg>
+                  </div>
+                  <span class="text-sm font-medium text-white">prod-network</span>
+                </div>
+              </td>
+              <td class="px-4 py-3 text-xs mono text-[#8B949E]">a1b2c3d4e5f6</td>
+              <td class="px-4 py-3 text-xs text-[#8B949E]">bridge</td>
+              <td class="px-4 py-3"><span class="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-400 rounded">local</span></td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">172.18.0.0/16</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">172.18.0.1</td>
+              <td class="px-4 py-3">
+                <div class="flex -space-x-1">
+                  <div class="w-5 h-5 rounded-full bg-green-500/20 border border-[#0D1117] flex items-center justify-center text-[8px] text-green-400 font-bold">N</div>
+                  <div class="w-5 h-5 rounded-full bg-green-500/20 border border-[#0D1117] flex items-center justify-center text-[8px] text-green-400 font-bold">P</div>
+                  <div class="w-5 h-5 rounded-full bg-green-500/20 border border-[#0D1117] flex items-center justify-center text-[8px] text-green-400 font-bold">R</div>
+                  <div class="w-5 h-5 rounded-full bg-[#30363D] border border-[#0D1117] flex items-center justify-center text-[8px] text-[#8B949E] font-bold">+2</div>
+                </div>
+              </td>
+              <td class="px-4 py-3"><div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button class="text-xs px-2 py-1 rounded-md border border-[#30363D] text-[#8B949E]">Inspect</button>
+                <button class="text-xs px-2 py-1 rounded-md text-red-400">Remove</button>
+              </div></td>
+            </tr>
+            <tr class="trow border-b border-[#30363D]/50 group">
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg>
+                  </div>
+                  <span class="text-sm font-medium text-white">bridge</span>
+                </div>
+              </td>
+              <td class="px-4 py-3 text-xs mono text-[#8B949E]">b2c3d4e5f6a1</td>
+              <td class="px-4 py-3 text-xs text-[#8B949E]">bridge</td>
+              <td class="px-4 py-3"><span class="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-400 rounded">local</span></td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">172.17.0.0/16</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">172.17.0.1</td>
+              <td class="px-4 py-3">
+                <div class="flex -space-x-1">
+                  <div class="w-5 h-5 rounded-full bg-green-500/20 border border-[#0D1117] flex items-center justify-center text-[8px] text-green-400 font-bold">A</div>
+                  <div class="w-5 h-5 rounded-full bg-green-500/20 border border-[#0D1117] flex items-center justify-center text-[8px] text-green-400 font-bold">G</div>
+                  <div class="w-5 h-5 rounded-full bg-green-500/20 border border-[#0D1117] flex items-center justify-center text-[8px] text-green-400 font-bold">M</div>
+                </div>
+              </td>
+              <td class="px-4 py-3"><div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button class="text-xs px-2 py-1 rounded-md border border-[#30363D] text-[#8B949E]">Inspect</button>
+                <button class="text-xs px-2 py-1 rounded-md text-[#8B949E] cursor-not-allowed">Remove</button>
+              </div></td>
+            </tr>
+            <tr class="trow border-b border-[#30363D]/50 group">
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg>
+                  </div>
+                  <span class="text-sm font-medium text-white">host</span>
+                </div>
+              </td>
+              <td class="px-4 py-3 text-xs mono text-[#8B949E]">c3d4e5f6a1b2</td>
+              <td class="px-4 py-3 text-xs text-[#8B949E]">host</td>
+              <td class="px-4 py-3"><span class="text-xs px-2 py-0.5 bg-purple-500/10 text-purple-400 rounded">local</span></td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">—</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">—</td>
+              <td class="px-4 py-3 text-xs text-[#8B949E]">0</td>
+              <td class="px-4 py-3"><div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button class="text-xs px-2 py-1 rounded-md border border-[#30363D] text-[#8B949E]">Inspect</button>
+                <button class="text-xs px-2 py-1 rounded-md text-[#8B949E] cursor-not-allowed">Remove</button>
+              </div></td>
+            </tr>
+            <tr class="trow border-b border-[#30363D]/50 group">
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-gray-500/10 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg>
+                  </div>
+                  <span class="text-sm font-medium text-white">none</span>
+                </div>
+              </td>
+              <td class="px-4 py-3 text-xs mono text-[#8B949E]">d4e5f6a1b2c3</td>
+              <td class="px-4 py-3 text-xs text-[#8B949E]">null</td>
+              <td class="px-4 py-3"><span class="text-xs px-2 py-0.5 bg-gray-500/10 text-gray-400 rounded">local</span></td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">—</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">—</td>
+              <td class="px-4 py-3 text-xs text-[#8B949E]">0</td>
+              <td class="px-4 py-3"><div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button class="text-xs px-2 py-1 rounded-md border border-[#30363D] text-[#8B949E]">Inspect</button>
+                <button class="text-xs px-2 py-1 rounded-md text-[#8B949E] cursor-not-allowed">Remove</button>
+              </div></td>
+            </tr>
+            <tr class="trow group opacity-60">
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg>
+                  </div>
+                  <span class="text-sm font-medium text-white">dev-network</span>
+                </div>
+              </td>
+              <td class="px-4 py-3 text-xs mono text-[#8B949E]">e5f6a1b2c3d4</td>
+              <td class="px-4 py-3 text-xs text-[#8B949E]">bridge</td>
+              <td class="px-4 py-3"><span class="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-400 rounded">local</span></td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">172.19.0.0/16</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#8B949E]">172.19.0.1</td>
+              <td class="px-4 py-3 text-xs text-[#8B949E]">0</td>
+              <td class="px-4 py-3"><div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button class="text-xs px-2 py-1 rounded-md border border-[#30363D] text-[#8B949E]">Inspect</button>
+                <button class="text-xs px-2 py-1 rounded-md text-red-400">Remove</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Network Topology Diagram -->
+      <div class="bg-[#161B22] border border-[#30363D] rounded-xl p-5">
+        <h3 class="text-sm font-semibold text-white mb-4">prod-network Topology</h3>
+        <div class="relative h-48 flex items-center justify-center">
+          <!-- Network Ring -->
+          <div class="absolute w-40 h-40 rounded-full border-2 border-dashed border-cyan-500/20 flex items-center justify-center">
+            <div class="w-24 h-24 rounded-full border border-dashed border-cyan-500/10 flex items-center justify-center">
+              <div class="text-center">
+                <p class="text-[10px] text-cyan-400 font-mono">172.18.0.0/16</p>
+                <p class="text-[9px] text-[#8B949E]">prod-network</p>
+              </div>
+            </div>
+          </div>
+          <!-- Container Nodes -->
+          <div class="absolute top-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
+            <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/30 flex items-center justify-center"><span class="text-[10px] text-green-400 font-bold">N</span></div>
+            <p class="text-[9px] text-[#8B949E]">nginx</p>
+          </div>
+          <div class="absolute bottom-2 left-1/4 flex flex-col items-center gap-1">
+            <div class="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center"><span class="text-[10px] text-blue-400 font-bold">P</span></div>
+            <p class="text-[9px] text-[#8B949E]">postgres</p>
+          </div>
+          <div class="absolute bottom-2 right-1/4 flex flex-col items-center gap-1">
+            <div class="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center"><span class="text-[10px] text-red-400 font-bold">R</span></div>
+            <p class="text-[9px] text-[#8B949E]">redis</p>
+          </div>
+          <div class="absolute top-1/3 left-2 flex flex-col items-center gap-1">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center"><span class="text-[10px] text-amber-400 font-bold">A</span></div>
+            <p class="text-[9px] text-[#8B949E]">api</p>
+          </div>
+          <div class="absolute top-1/3 right-2 flex flex-col items-center gap-1">
+            <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center"><span class="text-[10px] text-purple-400 font-bold">G</span></div>
+            <p class="text-[9px] text-[#8B949E]">grafana</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>
